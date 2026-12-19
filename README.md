@@ -32,6 +32,7 @@ React calls the Express API, which reads and writes MongoDB.
 - Frontend: `cd client`, `npm run dev` (port 5173)
 
 ## Screenshots
+![Auth error messages](screenshots/api-test-validation.png)
 ![Second user blocked](screenshots/api-test-403.png)
 ![Login](screenshots/login.png)
 ![Dashboard](screenshots/dashboard.png)
