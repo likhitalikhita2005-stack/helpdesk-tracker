@@ -32,6 +32,7 @@ React calls the Express API, which reads and writes MongoDB.
 - Frontend: `cd client`, `npm run dev` (port 5173)
 
 ## Screenshots
+![Second user blocked](screenshots/api-test-403.png)
 ![Login](screenshots/login.png)
 ![Dashboard](screenshots/dashboard.png)
 
@@ -51,8 +52,6 @@ Tested manually:
 - API address is set for local use only
 
 ## AI development experience (Code0)
-(Two or three sentences on how you used Code0.)
+I used the Code0 VS Code extension to understand and review my own code. I checked its answers by running my own tests instead of trusting them.
 
-1. **Auth middleware:** (from your note)
-2. **Ticket routes review:** (from your note)
-3. **Edge cases:** (from your note)# helpdesk-tracker
+1. **Understanding the auth middleware:** I asked Code0 to explain how `middleware/auth.js` protects the ticket routes. It explained the Bearer token check, the 401 responses and the ownership checks in the ticket routes. I compared this with the code and tested it myself: a request without a token returned 401 "Not authorized, token missing", and a fake token returned 401 "Not authorized, invalid token". A second user saw an empty ticket list.
