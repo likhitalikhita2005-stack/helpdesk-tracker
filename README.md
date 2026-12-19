@@ -55,3 +55,8 @@ Tested manually:
 I used the Code0 VS Code extension to understand and review my own code. I checked its answers by running my own tests instead of trusting them.
 
 1. **Understanding the auth middleware:** I asked Code0 to explain how `middleware/auth.js` protects the ticket routes. It explained the Bearer token check, the 401 responses and the ownership checks in the ticket routes. I compared this with the code and tested it myself: a request without a token returned 401 "Not authorized, token missing", and a fake token returned 401 "Not authorized, invalid token". A second user saw an empty ticket list.
+
+
+Screenshot of the three Code0 conversations:
+
+![Code0 conversations](screenshots/code0-all.png)

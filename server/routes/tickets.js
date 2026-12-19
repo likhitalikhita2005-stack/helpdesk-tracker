@@ -4,6 +4,8 @@ const Ticket = require('../models/Ticket');
 const auth = require('../middleware/auth');
 
 const router = express.Router();
+const STATUSES = ['Open', 'In Progress', 'Resolved'];
+const PRIORITIES = ['Low', 'Medium', 'High'];
 router.use(auth);
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -38,9 +40,18 @@ const getAllowedTicket = async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     const filter = req.user.role === 'admin' ? {} : { createdBy: req.user.id };
-    if (req.query.status) filter.status = req.query.status;
-    if (req.query.priority) filter.priority = req.query.priority;
-    if (req.query.search) filter.title = { $regex: escapeRegex(req.query.search), $options: 'i' };
+        const { status, priority, search } = req.query;
+    if (status !== undefined) {
+      if (!STATUSES.includes(status)) return res.status(400).json({ message: 'Invalid status filter' });
+      filter.status = status;
+    }
+    if (priority !== undefined) {
+      if (!PRIORITIES.includes(priority)) return res.status(400).json({ message: 'Invalid priority filter' });
+      filter.priority = priority;
+    }
+    if (typeof search === 'string' && search) {
+      filter.title = { $regex: escapeRegex(search), $options: 'i' };
+    }
 
     const tickets = await Ticket.find(filter).sort({ createdAt: -1 });
     res.json(tickets);
