@@ -42,7 +42,6 @@ Tested manually:
 - Duplicate email returned "Email is already registered".
 - Tickets API without a token returned 401.
 - A second user could not open the first user's ticket (403).
-- (Add other tests you really ran.)
 
 ## Known limitations
 - No pagination
