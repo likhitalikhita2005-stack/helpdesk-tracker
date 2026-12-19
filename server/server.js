@@ -8,6 +8,15 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
+app.use('/api/auth', require('./routes/auth'));
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ message: 'Invalid JSON in request body' });
+  }
+  console.error(err);
+  res.status(500).json({ message: 'Server error' });
+});
+
 
 const PORT = process.env.PORT || 5000;
 
